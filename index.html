@@ -8,35 +8,36 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         /* ===========================================
-           CSS CUSTOM PROPERTIES (LIGHT THEME)
+           CSS CUSTOM PROPERTIES - LIGHT PROFESSIONAL
            =========================================== */
         :root {
-            /* Light color palette - Professional & Clean */
-            --bg-primary: #fafafa;
-            --bg-secondary: #f0f4f8;
-            --bg-card: #ffffff;
-            --text-primary: #1a202c;
-            --text-secondary: #4a5568;
-            --text-muted: #718096;
-            --accent: #2563eb;
-            --accent-light: #3b82f6;
-            --accent-glow: rgba(37, 99, 235, 0.15);
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent: #0ea5e9;
+            --accent-light: #38bdf8;
+            --accent-dark: #0284c7;
+            --accent-glow: rgba(14, 165, 233, 0.15);
             --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
+            --purple: #8b5cf6;
             --border: #e2e8f0;
             
             /* Gradients */
-            --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --gradient-accent: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
-            --gradient-soft: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            --gradient-hero: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 50%, #ec4899 100%);
+            --gradient-card: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            --gradient-accent: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
             
             /* Typography */
-            --font-display: 'Inter', sans-serif;
+            --font-display: 'Plus Jakarta Sans', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
             
             /* Spacing */
@@ -81,10 +82,9 @@
             top: 0;
             left: 0;
             height: 4px;
-            background: var(--gradient-accent);
+            background: var(--gradient-hero);
             z-index: 1000;
             transition: width 0.3s ease;
-            box-shadow: 0 2px 10px var(--accent-glow);
         }
 
         /* ===========================================
@@ -138,12 +138,11 @@
         }
 
         /* ===========================================
-           HERO SLIDE (Slide 1)
+           HERO SLIDE
            =========================================== */
         .slide-hero {
-            background: var(--gradient-hero);
-            color: white;
-            text-align: center;
+            background: var(--bg-primary);
+            position: relative;
         }
 
         .slide-hero::before {
@@ -154,28 +153,32 @@
             right: 0;
             bottom: 0;
             background: 
-                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(236, 72, 153, 0.04) 0%, transparent 70%);
             pointer-events: none;
         }
 
         .hero-content {
             position: relative;
             z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
         }
 
         .hero-badge {
             display: inline-block;
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(10px);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            color: var(--accent-dark);
             padding: 0.5rem 1.5rem;
             border-radius: 50px;
             font-size: 0.875rem;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             margin-bottom: 2rem;
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(14, 165, 233, 0.2);
         }
 
         .hero-title {
@@ -183,12 +186,7 @@
             font-weight: 800;
             line-height: 1.1;
             margin-bottom: 1.5rem;
-            text-shadow: 0 4px 30px rgba(0,0,0,0.2);
-        }
-
-        .hero-title span {
-            display: block;
-            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            background: var(--gradient-hero);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -196,7 +194,7 @@
 
         .hero-subtitle {
             font-size: clamp(1.25rem, 3vw, 1.75rem);
-            opacity: 0.9;
+            color: var(--text-secondary);
             max-width: 600px;
             margin: 0 auto 3rem;
             font-weight: 400;
@@ -211,13 +209,17 @@
 
         .stat-item {
             text-align: center;
+            padding: 1.5rem 2rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            border: 1px solid var(--border);
         }
 
         .stat-number {
             font-size: 3rem;
             font-weight: 800;
             display: block;
-            background: linear-gradient(135deg, #fff 0%, #fcd34d 100%);
+            background: var(--gradient-hero);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -225,20 +227,21 @@
 
         .stat-label {
             font-size: 0.875rem;
-            opacity: 0.8;
+            color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.1em;
+            font-weight: 600;
         }
 
         /* ===========================================
            CONTENT SLIDES
            =========================================== */
         .slide-content {
-            background: var(--bg-primary);
+            background: var(--bg-secondary);
         }
 
         .slide-header {
-            margin-bottom: 3rem;
+            margin-bottom: 2.5rem;
         }
 
         .slide-number {
@@ -248,13 +251,13 @@
             font-weight: 600;
             color: var(--accent);
             background: var(--accent-glow);
-            padding: 0.25rem 0.75rem;
+            padding: 0.375rem 1rem;
             border-radius: 20px;
             margin-bottom: 1rem;
         }
 
         .slide-title {
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(2rem, 5vw, 3rem);
             font-weight: 700;
             color: var(--text-primary);
             line-height: 1.2;
@@ -262,7 +265,7 @@
         }
 
         .slide-subtitle {
-            font-size: 1.25rem;
+            font-size: 1.125rem;
             color: var(--text-secondary);
             max-width: 700px;
         }
@@ -272,41 +275,36 @@
            =========================================== */
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
         }
 
         .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
         }
 
         .grid-4 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
         }
 
         /* ===========================================
            CARDS
            =========================================== */
         .card {
-            background: var(--bg-card);
+            background: var(--bg-primary);
             border-radius: 16px;
-            padding: 2rem;
-            box-shadow: 
-                0 4px 6px -1px rgba(0, 0, 0, 0.05),
-                0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            padding: 1.75rem;
             border: 1px solid var(--border);
             transition: all var(--duration-fast) var(--ease-out-expo);
         }
 
         .card:hover {
             transform: translateY(-4px);
-            box-shadow: 
-                0 20px 25px -5px rgba(0, 0, 0, 0.08),
-                0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
             border-color: var(--accent-light);
         }
 
@@ -324,49 +322,95 @@
         }
 
         .card-title {
-            font-size: 1.25rem;
-            font-weight: 600;
+            font-size: 1.125rem;
+            font-weight: 700;
             margin-bottom: 0.5rem;
             color: var(--text-primary);
         }
 
         .card-text {
             color: var(--text-secondary);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
         }
 
         /* ===========================================
-           CODE BLOCKS
+           CODE BLOCKS - COMMAND PER LINE
            =========================================== */
-        .code-block {
+        .code-container {
             background: #1e293b;
             border-radius: 12px;
-            padding: 1.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.875rem;
-            line-height: 1.7;
-            overflow-x: auto;
-            color: #e2e8f0;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
             margin: 1rem 0;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
 
-        .code-block .comment {
+        .code-header {
+            background: #334155;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .code-dot.red { background: #ef4444; }
+        .code-dot.yellow { background: #f59e0b; }
+        .code-dot.green { background: #10b981; }
+
+        .code-title {
+            margin-left: 0.5rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-family: var(--font-mono);
+        }
+
+        .code-block {
+            padding: 1.25rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            line-height: 2;
+            overflow-x: auto;
+        }
+
+        .code-line {
+            display: flex;
+            align-items: flex-start;
+            padding: 0.25rem 0;
+            border-left: 3px solid transparent;
+            padding-left: 0.75rem;
+            margin-left: -0.75rem;
+            transition: all 0.2s;
+        }
+
+        .code-line:hover {
+            background: rgba(255,255,255,0.03);
+            border-left-color: var(--accent);
+        }
+
+        .code-line-num {
             color: #64748b;
+            min-width: 2rem;
+            text-align: right;
+            margin-right: 1rem;
+            user-select: none;
         }
 
-        .code-block .command {
-            color: #7dd3fc;
-            font-weight: 600;
+        .code-content {
+            color: #e2e8f0;
         }
 
-        .code-block .string {
-            color: #86efac;
-        }
-
-        .code-block .arg {
-            color: #fcd34d;
-        }
+        .code-comment { color: #64748b; font-style: italic; }
+        .code-command { color: #7dd3fc; font-weight: 600; }
+        .code-string { color: #86efac; }
+        .code-arg { color: #fcd34d; }
+        .code-flag { color: #f472b6; }
+        .code-pipe { color: #a78bfa; font-weight: 700; }
 
         /* ===========================================
            COMMAND LIST
@@ -379,20 +423,22 @@
         }
 
         .command-tag {
-            background: var(--bg-secondary);
+            background: var(--bg-tertiary);
             color: var(--text-primary);
-            padding: 0.375rem 0.75rem;
-            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
             font-family: var(--font-mono);
-            font-size: 0.8rem;
-            font-weight: 500;
+            font-size: 0.85rem;
+            font-weight: 600;
             border: 1px solid var(--border);
+            transition: all 0.2s;
         }
 
         .command-tag:hover {
             background: var(--accent);
             color: white;
             border-color: var(--accent);
+            transform: translateY(-2px);
         }
 
         /* ===========================================
@@ -401,8 +447,8 @@
         .pareto-chart {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-            margin: 2rem 0;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
         }
 
         .pareto-item {
@@ -412,15 +458,16 @@
         }
 
         .pareto-label {
-            min-width: 120px;
+            min-width: 140px;
             font-weight: 600;
             color: var(--text-secondary);
+            font-size: 0.9rem;
         }
 
         .pareto-bar {
             flex: 1;
-            height: 32px;
-            background: var(--bg-secondary);
+            height: 36px;
+            background: var(--bg-tertiary);
             border-radius: 8px;
             overflow: hidden;
             position: relative;
@@ -432,50 +479,59 @@
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            padding-right: 0.75rem;
-            font-weight: 600;
+            padding-right: 1rem;
+            font-weight: 700;
             font-size: 0.875rem;
             color: white;
             transition: width 1s var(--ease-out-expo);
         }
 
         .pareto-fill.high {
-            background: var(--gradient-accent);
+            background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%);
         }
 
         .pareto-fill.medium {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%);
         }
 
         .pareto-fill.low {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            background: linear-gradient(90deg, #ec4899 0%, #db2777 100%);
         }
 
         /* ===========================================
            PIPELINE VISUAL
            =========================================== */
+        .pipeline-container {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            margin: 1.5rem 0;
+        }
+
         .pipeline {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
             flex-wrap: wrap;
-            padding: 2rem;
-            background: var(--bg-secondary);
-            border-radius: 16px;
-            margin: 2rem 0;
         }
 
         .pipeline-step {
-            background: white;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
             padding: 1rem 1.5rem;
             border-radius: 10px;
             font-family: var(--font-mono);
-            font-size: 0.875rem;
+            font-size: 0.9rem;
             font-weight: 600;
             color: var(--text-primary);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
             border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .pipeline-step:hover {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(14, 165, 233, 0.05) 100%);
         }
 
         .pipeline-arrow {
@@ -489,7 +545,7 @@
         .example-box {
             background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
             border-left: 4px solid var(--warning);
-            padding: 1.5rem;
+            padding: 1.25rem;
             border-radius: 0 12px 12px 0;
             margin: 1.5rem 0;
         }
@@ -509,37 +565,39 @@
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-            margin: 2rem 0;
+            gap: 1rem;
+            margin: 1.5rem 0;
         }
 
         .stat-card {
-            background: white;
-            padding: 1.5rem;
+            background: var(--bg-primary);
+            padding: 1.5rem 1rem;
             border-radius: 12px;
             text-align: center;
-            border: 2px solid var(--border);
+            border: 1px solid var(--border);
             transition: all var(--duration-fast);
         }
 
         .stat-card:hover {
             border-color: var(--accent);
             transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.1);
         }
 
         .stat-card-number {
-            font-size: 2.5rem;
+            font-size: 2rem;
             font-weight: 800;
-            background: var(--gradient-accent);
+            background: var(--gradient-hero);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         .stat-card-label {
-            font-size: 0.875rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
             margin-top: 0.5rem;
+            line-height: 1.4;
         }
 
         /* ===========================================
@@ -573,11 +631,11 @@
 
         /* Stagger delays */
         .reveal:nth-child(1), .reveal-scale:nth-child(1) { transition-delay: 0.1s; }
-        .reveal:nth-child(2), .reveal-scale:nth-child(2) { transition-delay: 0.2s; }
-        .reveal:nth-child(3), .reveal-scale:nth-child(3) { transition-delay: 0.3s; }
-        .reveal:nth-child(4), .reveal-scale:nth-child(4) { transition-delay: 0.4s; }
-        .reveal:nth-child(5), .reveal-scale:nth-child(5) { transition-delay: 0.5s; }
-        .reveal:nth-child(6), .reveal-scale:nth-child(6) { transition-delay: 0.6s; }
+        .reveal:nth-child(2), .reveal-scale:nth-child(2) { transition-delay: 0.15s; }
+        .reveal:nth-child(3), .reveal-scale:nth-child(3) { transition-delay: 0.2s; }
+        .reveal:nth-child(4), .reveal-scale:nth-child(4) { transition-delay: 0.25s; }
+        .reveal:nth-child(5), .reveal-scale:nth-child(5) { transition-delay: 0.3s; }
+        .reveal:nth-child(6), .reveal-scale:nth-child(6) { transition-delay: 0.35s; }
 
         /* ===========================================
            KEYBOARD HINT
@@ -587,7 +645,7 @@
             bottom: 2rem;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(255,255,255,0.9);
+            background: rgba(255,255,255,0.95);
             backdrop-filter: blur(10px);
             padding: 0.75rem 1.5rem;
             border-radius: 50px;
@@ -598,10 +656,11 @@
             align-items: center;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
             z-index: 50;
+            border: 1px solid var(--border);
         }
 
         .keyboard-hint kbd {
-            background: var(--bg-secondary);
+            background: var(--bg-tertiary);
             padding: 0.25rem 0.5rem;
             border-radius: 4px;
             font-family: var(--font-mono);
@@ -613,36 +672,17 @@
            RESPONSIVE
            =========================================== */
         @media (max-width: 768px) {
-            .nav-dots {
-                display: none;
-            }
-            
-            .keyboard-hint {
-                display: none;
-            }
-            
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .grid-4 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .hero-stats {
-                gap: 2rem;
-            }
-            
-            .pipeline {
-                flex-direction: column;
-            }
-            
-            .pipeline-arrow {
-                transform: rotate(90deg);
-            }
+            .nav-dots { display: none; }
+            .keyboard-hint { display: none; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .hero-stats { gap: 1rem; }
+            .hero-stats .stat-item { padding: 1rem; }
+            .pipeline { flex-direction: column; }
+            .pipeline-arrow { transform: rotate(90deg); }
+            .code-line { font-size: 0.75rem; }
         }
 
-        /* Reduced motion */
         @media (prefers-reduced-motion: reduce) {
             .reveal, .reveal-scale {
                 transition: opacity 0.3s ease;
@@ -652,13 +692,8 @@
     </style>
 </head>
 <body>
-    <!-- Progress Bar -->
     <div class="progress-bar" id="progressBar"></div>
-    
-    <!-- Navigation Dots -->
     <nav class="nav-dots" id="navDots"></nav>
-    
-    <!-- Keyboard Hint -->
     <div class="keyboard-hint">
         <span><kbd>←</kbd> <kbd>→</kbd> 切换</span>
         <span><kbd>Space</kbd> 下一页</span>
@@ -668,10 +703,7 @@
     <section class="slide slide-hero" data-slide="1">
         <div class="hero-content">
             <div class="hero-badge reveal">AI Agent Essentials</div>
-            <h1 class="hero-title reveal">
-                <span>Bash 80/20</span>
-                法则
-            </h1>
+            <h1 class="hero-title reveal">Bash 80/20</h1>
             <p class="hero-subtitle reveal">
                 掌握 20% 的核心命令，驾驭 AI 代理 80% 的运维场景
             </p>
@@ -697,9 +729,7 @@
         <div class="slide-header">
             <span class="slide-number reveal">01 / Concept</span>
             <h2 class="slide-title reveal">什么是 80/20 法则？</h2>
-            <p class="slide-subtitle reveal">
-                帕累托法则在 Bash 命令中的完美体现
-            </p>
+            <p class="slide-subtitle reveal">帕累托法则在 Bash 命令中的完美体现</p>
         </div>
         
         <div class="grid-2">
@@ -711,10 +741,10 @@
                 </p>
             </div>
             <div class="card reveal">
-                <div class="card-icon">🎯</div>
+                <div class="card-icon">🤖</div>
                 <h3 class="card-title">AI 代理视角</h3>
                 <p class="card-text">
-                    AI 代理（Claude Code、Devin 等）在执行自动化任务时，绝大多数操作都依赖这 30 个核心命令的组合使用。
+                    Claude Code、Devin 等 AI 代理在执行自动化任务时，绝大多数操作都依赖这 30 个核心命令的组合使用。
                 </p>
             </div>
         </div>
@@ -722,39 +752,27 @@
         <div class="pareto-chart reveal">
             <div class="pareto-item">
                 <span class="pareto-label">文本处理</span>
-                <div class="pareto-bar">
-                    <div class="pareto-fill high" style="width: 25%">25%</div>
-                </div>
+                <div class="pareto-bar"><div class="pareto-fill high" style="width: 25%">25%</div></div>
             </div>
             <div class="pareto-item">
                 <span class="pareto-label">文件搜索</span>
-                <div class="pareto-bar">
-                    <div class="pareto-fill high" style="width: 20%">20%</div>
-                </div>
+                <div class="pareto-bar"><div class="pareto-fill high" style="width: 20%">20%</div></div>
             </div>
             <div class="pareto-item">
                 <span class="pareto-label">系统管理</span>
-                <div class="pareto-bar">
-                    <div class="pareto-fill medium" style="width: 15%">15%</div>
-                </div>
+                <div class="pareto-bar"><div class="pareto-fill medium" style="width: 15%">15%</div></div>
             </div>
             <div class="pareto-item">
                 <span class="pareto-label">文件导航</span>
-                <div class="pareto-bar">
-                    <div class="pareto-fill medium" style="width: 15%">15%</div>
-                </div>
+                <div class="pareto-bar"><div class="pareto-fill medium" style="width: 15%">15%</div></div>
             </div>
             <div class="pareto-item">
                 <span class="pareto-label">网络操作</span>
-                <div class="pareto-bar">
-                    <div class="pareto-fill low" style="width: 10%">10%</div>
-                </div>
+                <div class="pareto-bar"><div class="pareto-fill low" style="width: 10%">10%</div></div>
             </div>
             <div class="pareto-item">
                 <span class="pareto-label">其他</span>
-                <div class="pareto-bar">
-                    <div class="pareto-fill low" style="width: 15%">15%</div>
-                </div>
+                <div class="pareto-bar"><div class="pareto-fill low" style="width: 15%">15%</div></div>
             </div>
         </div>
     </section>
@@ -764,32 +782,74 @@
         <div class="slide-header">
             <span class="slide-number reveal">02 / Navigation</span>
             <h2 class="slide-title reveal">文件系统导航</h2>
-            <p class="slide-subtitle reveal">
-                使用率 15% · 目录操作的基础命令
-            </p>
+            <p class="slide-subtitle reveal">使用率 15% · 目录操作的基础命令</p>
         </div>
         
         <div class="grid-2">
             <div class="reveal">
-                <div class="code-block">
-                    <span class="comment"># 查看目录内容</span>
-                    <span class="command">ls</span> <span class="arg">-la</span>              <span class="comment"># 含隐藏文件</span>
-                    
-                    <span class="comment"># 切换目录</span>
-                    <span class="command">cd</span> <span class="string">/path/to/dir</span>     <span class="comment"># 切换路径</span>
-                    <span class="command">pwd</span>                  <span class="comment"># 显示当前路径</span>
-                    
-                    <span class="comment"># 目录操作</span>
-                    <span class="command">mkdir</span> <span class="arg">-p</span> <span class="string">dir/subdir</span> <span class="comment"># 创建嵌套目录</span>
-                    <span class="command">rm</span> <span class="arg">-rf</span> <span class="string">dir</span>         <span class="comment"># 递归删除 ⚠️</span>
-                    <span class="command">cp</span> <span class="arg">-r</span> <span class="string">src dest</span>     <span class="comment"># 复制目录</span>
-                    <span class="command">mv</span> <span class="string">old new</span>          <span class="comment"># 移动/重命名</span>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-title">terminal</span>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-line">
+                            <span class="code-line-num">1</span>
+                            <span class="code-content"><span class="code-comment"># 查看目录内容（含隐藏文件）</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">2</span>
+                            <span class="code-content"><span class="code-command">ls</span> <span class="code-flag">-la</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">3</span>
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">4</span>
+                            <span class="code-content"><span class="code-comment"># 切换目录 / 显示当前路径</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">5</span>
+                            <span class="code-content"><span class="code-command">cd</span> <span class="code-string">/path/to/dir</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">6</span>
+                            <span class="code-content"><span class="code-command">pwd</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">7</span>
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">8</span>
+                            <span class="code-content"><span class="code-comment"># 创建 / 删除 / 复制 / 移动</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">9</span>
+                            <span class="code-content"><span class="code-command">mkdir</span> <span class="code-flag">-p</span> <span class="code-string">dir/subdir</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">10</span>
+                            <span class="code-content"><span class="code-command">rm</span> <span class="code-flag">-rf</span> <span class="code-string">dir</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">11</span>
+                            <span class="code-content"><span class="code-command">cp</span> <span class="code-flag">-r</span> <span class="code-string">src</span> <span class="code-string">dest</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">12</span>
+                            <span class="code-content"><span class="code-command">mv</span> <span class="code-string">old</span> <span class="code-string">new</span></span>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="reveal">
                 <div class="card">
                     <h3 class="card-title">🤖 AI 代理高频场景</h3>
-                    <ul style="color: var(--text-secondary); line-height: 2;">
+                    <ul style="color: var(--text-secondary); line-height: 2; padding-left: 1.5rem;">
                         <li>遍历项目结构，理解代码库</li>
                         <li>创建日志、缓存、临时目录</li>
                         <li>清理构建产物和临时文件</li>
@@ -797,371 +857,675 @@
                         <li>在 CI/CD 中准备环境</li>
                     </ul>
                 </div>
+                <div class="command-list reveal">
+                    <span class="command-tag">ls</span>
+                    <span class="command-tag">cd</span>
+                    <span class="command-tag">pwd</span>
+                    <span class="command-tag">mkdir</span>
+                    <span class="command-tag">rm</span>
+                    <span class="command-tag">cp</span>
+                    <span class="command-tag">mv</span>
+                    <span class="command-tag">touch</span>
+                </div>
             </div>
-        </div>
-        
-        <div class="command-list reveal">
-            <span class="command-tag">ls</span>
-            <span class="command-tag">cd</span>
-            <span class="command-tag">pwd</span>
-            <span class="command-tag">mkdir</span>
-            <span class="command-tag">rm</span>
-            <span class="command-tag">cp</span>
-            <span class="command-tag">mv</span>
-            <span class="command-tag">touch</span>
         </div>
     </section>
 
-    <!-- ==================== SLIDE 4: FILE VIEW & SEARCH ==================== -->
+    <!-- ==================== SLIDE 4: FILE VIEW ==================== -->
     <section class="slide slide-content" data-slide="4">
         <div class="slide-header">
-            <span class="slide-number reveal">03 / Search</span>
-            <h2 class="slide-title reveal">文件查看与搜索</h2>
-            <p class="slide-subtitle reveal">
-                使用率 20% · AI 代理最核心的技能
-            </p>
+            <span class="slide-number reveal">03 / View</span>
+            <h2 class="slide-title reveal">文件查看</h2>
+            <p class="slide-subtitle reveal">快速预览文件内容的核心命令</p>
+        </div>
+        
+        <div class="code-container reveal">
+            <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">view-commands.sh</span>
+            </div>
+            <div class="code-block">
+                <div class="code-line">
+                    <span class="code-line-num">1</span>
+                    <span class="code-content"><span class="code-comment"># 显示文件全部内容</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">2</span>
+                    <span class="code-content"><span class="code-command">cat</span> <span class="code-string">file.txt</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">3</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">4</span>
+                    <span class="code-content"><span class="code-comment"># 查看前 N 行 / 后 N 行</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">5</span>
+                    <span class="code-content"><span class="code-command">head</span> <span class="code-flag">-n</span> <span class="code-arg">20</span> <span class="code-string">file.log</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">6</span>
+                    <span class="code-content"><span class="code-command">tail</span> <span class="code-flag">-n</span> <span class="code-arg">50</span> <span class="code-string">file.log</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">7</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">8</span>
+                    <span class="code-content"><span class="code-comment"># 实时追踪日志（神器⭐）</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">9</span>
+                    <span class="code-content"><span class="code-command">tail</span> <span class="code-flag">-f</span> <span class="code-string">app.log</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">10</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">11</span>
+                    <span class="code-content"><span class="code-comment"># 分页查看（大文件友好）</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">12</span>
+                    <span class="code-content"><span class="code-command">less</span> <span class="code-string">large-file.txt</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: SEARCH ==================== -->
+    <section class="slide slide-content" data-slide="5">
+        <div class="slide-header">
+            <span class="slide-number reveal">04 / Search ⭐</span>
+            <h2 class="slide-title reveal">文本搜索 & 文件查找</h2>
+            <p class="slide-subtitle reveal">使用率 20% · AI 代理最核心的技能</p>
         </div>
         
         <div class="grid-2">
             <div class="reveal">
-                <h3 style="margin-bottom: 1rem; color: var(--text-primary);">📖 文件查看</h3>
-                <div class="code-block">
-                    <span class="command">cat</span> <span class="string">file.txt</span>      <span class="comment"># 显示全部</span>
-                    <span class="command">head</span> <span class="arg">-n</span> 20 <span class="string">file</span>  <span class="comment"># 前20行</span>
-                    <span class="command">tail</span> <span class="arg">-f</span> <span class="string">log.txt</span>  <span class="comment"># 实时追踪 ⭐</span>
-                    <span class="command">less</span> <span class="string">file</span>         <span class="comment"># 分页查看</span>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-title">grep-search.sh</span>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-line">
+                            <span class="code-line-num">1</span>
+                            <span class="code-content"><span class="code-comment"># 递归搜索内容</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">2</span>
+                            <span class="code-content"><span class="code-command">grep</span> <span class="code-flag">-r</span> <span class="code-string">"pattern"</span> <span class="code-arg">.</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">3</span>
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">4</span>
+                            <span class="code-content"><span class="code-comment"># 忽略大小写 / 显示行号</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">5</span>
+                            <span class="code-content"><span class="code-command">grep</span> <span class="code-flag">-i</span> <span class="code-string">"error"</span> <span class="code-arg">*.log</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">6</span>
+                            <span class="code-content"><span class="code-command">grep</span> <span class="code-flag">-n</span> <span class="code-string">"TODO"</span> <span class="code-arg">*.py</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">7</span>
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">8</span>
+                            <span class="code-content"><span class="code-comment"># 反向匹配 / 统计数量</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">9</span>
+                            <span class="code-content"><span class="code-command">grep</span> <span class="code-flag">-v</span> <span class="code-string">"exclude"</span> <span class="code-arg">file</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">10</span>
+                            <span class="code-content"><span class="code-command">grep</span> <span class="code-flag">-c</span> <span class="code-string">"pattern"</span> <span class="code-arg">file</span></span>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="reveal">
-                <h3 style="margin-bottom: 1rem; color: var(--text-primary);">🔍 文本搜索</h3>
-                <div class="code-block">
-                    <span class="command">grep</span> <span class="arg">-r</span> <span class="string">"pattern"</span> .    <span class="comment"># 递归搜索</span>
-                    <span class="command">grep</span> <span class="arg">-i</span> <span class="string">"error"</span> *.log <span class="comment"># 忽略大小写</span>
-                    <span class="command">grep</span> <span class="arg">-n</span> <span class="string">"TODO"</span> file   <span class="comment"># 显示行号</span>
-                    <span class="command">grep</span> <span class="arg">-v</span> <span class="string">"exclude"</span>    <span class="comment"># 反向匹配</span>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-title">find-files.sh</span>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-line">
+                            <span class="code-line-num">1</span>
+                            <span class="code-content"><span class="code-comment"># 按名称查找文件</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">2</span>
+                            <span class="code-content"><span class="code-command">find</span> <span class="code-arg">.</span> <span class="code-flag">-name</span> <span class="code-string">"*.py"</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">3</span>
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">4</span>
+                            <span class="code-content"><span class="code-comment"># 查找大文件</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">5</span>
+                            <span class="code-content"><span class="code-command">find</span> <span class="code-arg">.</span> <span class="code-flag">-type</span> <span class="code-arg">f</span> <span class="code-flag">-size</span> <span class="code-arg">+10M</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">6</span>
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">7</span>
+                            <span class="code-content"><span class="code-comment"># 按时间查找</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">8</span>
+                            <span class="code-content"><span class="code-command">find</span> <span class="code-arg">.</span> <span class="code-flag">-mtime</span> <span class="code-arg">-1</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">9</span>
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">10</span>
+                            <span class="code-content"><span class="code-comment"># 执行操作</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-line-num">11</span>
+                            <span class="code-content"><span class="code-command">find</span> <span class="code-arg">.</span> <span class="code-flag">-name</span> <span class="code-string">"*.tmp"</span> <span class="code-flag">-delete</span></span>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        
-        <div class="reveal" style="margin-top: 2rem;">
-            <h3 style="margin-bottom: 1rem;">📂 文件查找</h3>
-            <div class="code-block">
-                <span class="command">find</span> . <span class="arg">-name</span> <span class="string">"*.py"</span>          <span class="comment"># 按名称查找</span>
-                <span class="command">find</span> . <span class="arg">-type</span> f <span class="arg">-size</span> +10M    <span class="comment"># 找大文件</span>
-                <span class="command">find</span> . <span class="arg">-mtime</span> -1              <span class="comment"># 24小时内修改</span>
             </div>
         </div>
     </section>
 
-    <!-- ==================== SLIDE 5: TEXT PROCESSING (FOCUS) ==================== -->
-    <section class="slide slide-content" data-slide="5">
+    <!-- ==================== SLIDE 6: TEXT PROCESSING ==================== -->
+    <section class="slide slide-content" data-slide="6">
         <div class="slide-header">
-            <span class="slide-number reveal">04 / Processing ⭐</span>
+            <span class="slide-number reveal">05 / Processing ⭐⭐</span>
             <h2 class="slide-title reveal">文本处理与管道</h2>
-            <p class="slide-subtitle reveal">
-                使用率 25% · AI 代理的"超能力"核心
-            </p>
+            <p class="slide-subtitle reveal">使用率 25% · AI 代理的"超能力"核心</p>
         </div>
         
-        <div class="reveal">
-            <h3 style="margin-bottom: 1rem; text-align: center;">管道组合的威力</h3>
+        <div class="pipeline-container reveal">
+            <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text-secondary);">管道组合的威力</h3>
             <div class="pipeline">
                 <div class="pipeline-step">cat log.txt</div>
                 <span class="pipeline-arrow">→</span>
                 <div class="pipeline-step">grep ERROR</div>
                 <span class="pipeline-arrow">→</span>
-                <div class="pipeline-step">head -20</div>
+                <div class="pipeline-step">awk '{print $3}'</div>
                 <span class="pipeline-arrow">→</span>
-                <div class="pipeline-step">wc -l</div>
+                <div class="pipeline-step">sort</div>
+                <span class="pipeline-arrow">→</span>
+                <div class="pipeline-step">uniq -c</div>
+                <span class="pipeline-arrow">→</span>
+                <div class="pipeline-step">sort -rn</div>
             </div>
         </div>
         
         <div class="grid-3">
             <div class="reveal">
-                <h4 style="color: var(--accent); margin-bottom: 0.5rem;">AWK 数据提取</h4>
-                <div class="code-block" style="font-size: 0.75rem;">
-                    <span class="command">awk</span> <span class="string">'{print $1}'</span> file
-                    <span class="command">awk</span> <span class="arg">-F','</span> <span class="string">'{print $2}'</span> csv
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title" style="color: #a78bfa;">AWK</span>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">awk</span> <span class="code-string">'{print $1}'</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">awk</span> <span class="code-flag">-F','</span> <span class="code-string">'{print $2}'</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">awk</span> <span class="code-string">'{sum+=$1} END {print sum}'</span></span>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="reveal">
-                <h4 style="color: var(--accent); margin-bottom: 0.5rem;">SED 文本替换</h4>
-                <div class="code-block" style="font-size: 0.75rem;">
-                    <span class="command">sed</span> <span class="string">'s/old/new/g'</span> file
-                    <span class="command">sed</span> <span class="arg">-i</span> <span class="string">'s/foo/bar/g'</span> file
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title" style="color: #f472b6;">SED</span>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">sed</span> <span class="code-string">'s/old/new/g'</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">sed</span> <span class="code-flag">-i</span> <span class="code-string">'s/foo/bar/g'</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">sed</span> <span class="code-string">'/pattern/d'</span></span>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="reveal">
-                <h4 style="color: var(--accent); margin-bottom: 0.5rem;">排序与统计</h4>
-                <div class="code-block" style="font-size: 0.75rem;">
-                    sort | uniq -c | sort -rn
-                    <span class="command">wc</span> <span class="arg">-l</span> file
-                </div>
-            </div>
-        </div>
-        
-        <div class="example-box reveal">
-            <div class="example-title">💡 实战示例：日志分析</div>
-            <div class="code-block" style="margin: 0;">
-                <span class="comment"># 统计各类型错误数量并排序</span>
-                <span class="command">cat</span> app.log | <span class="command">grep</span> ERROR | <span class="command">awk</span> <span class="string">'{print $3}'</span> | <span class="command">sort</span> | <span class="command">uniq</span> <span class="arg">-c</span> | <span class="command">sort</span> <span class="arg">-rn</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SLIDE 6: PROCESS MANAGEMENT ==================== -->
-    <section class="slide slide-content" data-slide="6">
-        <div class="slide-header">
-            <span class="slide-number reveal">05 / System</span>
-            <h2 class="slide-title reveal">进程与系统管理</h2>
-            <p class="slide-subtitle reveal">
-                使用率 15% · 服务运维与资源监控
-            </p>
-        </div>
-        
-        <div class="grid-2">
-            <div class="reveal">
-                <h3 style="margin-bottom: 1rem;">👁️ 进程查看</h3>
-                <div class="code-block">
-                    <span class="command">ps</span> aux              <span class="comment"># 所有进程</span>
-                    <span class="command">ps</span> aux | <span class="command">grep</span> nginx <span class="comment"># 筛选进程</span>
-                    <span class="command">top</span> / htop          <span class="comment"># 实时监控</span>
-                    <span class="command">lsof</span> <span class="arg">-i</span> :3000       <span class="comment"># 端口占用</span>
-                </div>
-            </div>
-            <div class="reveal">
-                <h3 style="margin-bottom: 1rem;">⚡ 进程控制</h3>
-                <div class="code-block">
-                    <span class="command">kill</span> PID            <span class="comment"># 终止进程</span>
-                    <span class="command">kill</span> <span class="arg">-9</span> PID         <span class="comment"># 强制终止</span>
-                    <span class="command">pkill</span> <span class="arg">-f</span> <span class="string">"pattern"</span>  <span class="comment"># 批量终止</span>
-                </div>
-            </div>
-        </div>
-        
-        <div class="reveal" style="margin-top: 2rem;">
-            <h3 style="margin-bottom: 1rem;">📊 系统信息</h3>
-            <div class="grid-4">
-                <div class="card" style="text-align: center; padding: 1.5rem;">
-                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">💾</div>
-                    <div style="font-family: var(--font-mono); font-weight: 600; color: var(--accent);">df -h</div>
-                    <div style="font-size: 0.875rem; color: var(--text-muted);">磁盘空间</div>
-                </div>
-                <div class="card" style="text-align: center; padding: 1.5rem;">
-                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🧠</div>
-                    <div style="font-family: var(--font-mono); font-weight: 600; color: var(--accent);">free -h</div>
-                    <div style="font-size: 0.875rem; color: var(--text-muted);">内存使用</div>
-                </div>
-                <div class="card" style="text-align: center; padding: 1.5rem;">
-                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚡</div>
-                    <div style="font-family: var(--font-mono); font-weight: 600; color: var(--accent);">uptime</div>
-                    <div style="font-size: 0.875rem; color: var(--text-muted);">负载均衡</div>
-                </div>
-                <div class="card" style="text-align: center; padding: 1.5rem;">
-                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔎</div>
-                    <div style="font-family: var(--font-mono); font-weight: 600; color: var(--accent);">which</div>
-                    <div style="font-size: 0.875rem; color: var(--text-muted);">命令位置</div>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title" style="color: #38bdf8;">其他</span>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">sort</span> <span class="code-pipe">|</span> <span class="code-command">uniq</span> <span class="code-flag">-c</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">cut</span> <span class="code-flag">-d':'</span> <span class="code-flag">-f1</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">wc</span> <span class="code-flag">-l</span></span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== SLIDE 7: NETWORK ==================== -->
+    <!-- ==================== SLIDE 7: PROCESS MANAGEMENT ==================== -->
     <section class="slide slide-content" data-slide="7">
         <div class="slide-header">
-            <span class="slide-number reveal">06 / Network</span>
-            <h2 class="slide-title reveal">网络与下载</h2>
-            <p class="slide-subtitle reveal">
-                使用率 10% · API 交互与网络诊断
-            </p>
+            <span class="slide-number reveal">06 / System</span>
+            <h2 class="slide-title reveal">进程与系统管理</h2>
+            <p class="slide-subtitle reveal">使用率 15% · 服务运维与资源监控</p>
         </div>
         
-        <div class="grid-2">
-            <div class="reveal">
-                <h3 style="margin-bottom: 1rem;">🌐 HTTP 请求 (AI 核心)</h3>
-                <div class="code-block">
-                    <span class="command">curl</span> <span class="arg">-X</span> POST https://api.example.com \
-                      <span class="arg">-H</span> <span class="string">"Content-Type: application/json"</span> \
-                      <span class="arg">-d</span> <span class="string">'{"key":"value"}'</span>
-                    
-                    <span class="command">curl</span> <span class="arg">-O</span> URL         <span class="comment"># 下载文件</span>
-                    <span class="command">wget</span> <span class="arg">-r</span> <span class="arg">-np</span> URL     <span class="comment"># 递归下载</span>
+        <div class="code-container reveal">
+            <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">system-commands.sh</span>
+            </div>
+            <div class="code-block">
+                <div class="code-line">
+                    <span class="code-line-num">1</span>
+                    <span class="code-content"><span class="code-comment"># 查看进程</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">2</span>
+                    <span class="code-content"><span class="code-command">ps</span> <span class="code-arg">aux</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">3</span>
+                    <span class="code-content"><span class="code-command">ps</span> <span class="code-arg">aux</span> <span class="code-pipe">|</span> <span class="code-command">grep</span> <span class="code-string">"nginx"</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">4</span>
+                    <span class="code-content"><span class="code-command">top</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">5</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">6</span>
+                    <span class="code-content"><span class="code-comment"># 端口占用 / 终止进程</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">7</span>
+                    <span class="code-content"><span class="code-command">lsof</span> <span class="code-flag">-i</span> <span class="code-arg">:3000</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">8</span>
+                    <span class="code-content"><span class="code-command">kill</span> <span class="code-arg">PID</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">9</span>
+                    <span class="code-content"><span class="code-command">kill</span> <span class="code-flag">-9</span> <span class="code-arg">PID</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">10</span>
+                    <span class="code-content"><span class="code-command">pkill</span> <span class="code-flag">-f</span> <span class="code-string">"pattern"</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">11</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">12</span>
+                    <span class="code-content"><span class="code-comment"># 系统信息</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">13</span>
+                    <span class="code-content"><span class="code-command">df</span> <span class="code-flag">-h</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">14</span>
+                    <span class="code-content"><span class="code-command">free</span> <span class="code-flag">-h</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">15</span>
+                    <span class="code-content"><span class="code-command">uptime</span></span>
                 </div>
             </div>
-            <div class="reveal">
-                <h3 style="margin-bottom: 1rem;">🔧 网络诊断</h3>
-                <div class="code-block">
-                    <span class="command">ping</span> google.com     <span class="comment"># 连通性测试</span>
-                    <span class="command">netstat</span> <span class="arg">-tulpn</span>      <span class="comment"># 监听端口</span>
-                    <span class="command">ss</span> <span class="arg">-tulpn</span>           <span class="comment"># 现代替代品</span>
-                </div>
-            </div>
-        </div>
-        
-        <div class="example-box reveal">
-            <div class="example-title">🤖 AI 代理高频场景</div>
-            <ul style="margin: 0; color: #92400e; line-height: 2;">
-                <li>调用外部 API 获取数据（天气、股票、翻译等）</li>
-                <li>测试 Webhook 端点是否正常工作</li>
-                <li>下载模型文件、数据集、依赖包</li>
-                <li>检查服务健康状态和端口占用</li>
-            </ul>
         </div>
     </section>
 
-    <!-- ==================== SLIDE 8: REDIRECTION ==================== -->
+    <!-- ==================== SLIDE 8: NETWORK ==================== -->
     <section class="slide slide-content" data-slide="8">
         <div class="slide-header">
-            <span class="slide-number reveal">07 / Control</span>
-            <h2 class="slide-title reveal">重定向与流程控制</h2>
-            <p class="slide-subtitle reveal">
-                使用率 10% · 日志记录与自动化脚本
-            </p>
+            <span class="slide-number reveal">07 / Network</span>
+            <h2 class="slide-title reveal">网络与下载</h2>
+            <p class="slide-subtitle reveal">使用率 10% · API 交互与网络诊断</p>
         </div>
         
         <div class="grid-2">
             <div class="reveal">
-                <h3 style="margin-bottom: 1rem;">📤 输出重定向</h3>
-                <div class="code-block">
-                    command <span class="arg">></span> file      <span class="comment"># 覆盖输出</span>
-                    command <span class="arg">>></span> file     <span class="comment"># 追加输出</span>
-                    command <span class="arg">2>&1</span>        <span class="comment"># 错误重定向</span>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title" style="color: #10b981;">curl</span>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-comment"># GET 请求</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">curl</span> <span class="code-string">"https://api.example.com"</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-comment"># POST JSON</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">curl</span> <span class="code-flag">-X</span> <span class="code-arg">POST</span> \</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content">  <span class="code-flag">-H</span> <span class="code-string">"Content-Type: application/json"</span> \</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content">  <span class="code-flag">-d</span> <span class="code-string">'{"key":"value"}'</span> \</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content">  <span class="code-string">"https://api.example.com"</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-comment"># 下载文件</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">curl</span> <span class="code-flag">-O</span> <span class="code-string">"URL"</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">curl</span> <span class="code-flag">-o</span> <span class="code-string">"filename"</span> <span class="code-string">"URL"</span></span>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="reveal">
-                <h3 style="margin-bottom: 1rem;">⚙️ 逻辑控制</h3>
-                <div class="code-block">
-                    cmd1 <span class="arg">&&</span> cmd2        <span class="comment"># 前成功后执行</span>
-                    cmd1 <span class="arg">||</span> cmd2        <span class="comment"># 前失败后执行</span>
-                    cmd1 <span class="arg">;</span> cmd2         <span class="comment"># 顺序执行</span>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title" style="color: #f59e0b;">其他</span>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-comment"># 网络诊断</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">ping</span> <span class="code-string">google.com</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-comment"># 查看端口</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">netstat</span> <span class="code-flag">-tulpn</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">ss</span> <span class="code-flag">-tulpn</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-comment"># 递归下载</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-content"><span class="code-command">wget</span> <span class="code-flag">-r</span> <span class="code-flag">-np</span> <span class="code-string">"URL"</span></span>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        
-        <div class="reveal" style="margin-top: 2rem;">
-            <h3 style="margin-bottom: 1rem;">🔄 后台运行</h3>
-            <div class="code-block">
-                command <span class="arg">&</span>           <span class="comment"># 后台执行</span>
-                <span class="command">nohup</span> command <span class="arg">&</span>     <span class="comment"># 脱离终端运行</span>
-            </div>
-        </div>
-        
-        <div class="example-box reveal">
-            <div class="example-title">💡 实战示例：监控与报警</div>
-            <div class="code-block" style="margin: 0;">
-                <span class="comment"># 检查服务是否存活，否则重启</span>
-                <span class="command">pgrep</span> node <span class="arg">||</span> (<span class="command">echo</span> <span class="string">"Node down, restarting..."</span> <span class="arg">&&</span> npm start)
-                
-                <span class="comment"># 磁盘空间预警</span>
-                <span class="command">df</span> <span class="arg">-h</span> | <span class="command">awk</span> <span class="string">'$5 > 80 {print "Warning: " $1 " is " $5 " full"}'</span>
             </div>
         </div>
     </section>
 
-    <!-- ==================== SLIDE 9: REAL EXAMPLES ==================== -->
+    <!-- ==================== SLIDE 9: REDIRECTION ==================== -->
     <section class="slide slide-content" data-slide="9">
         <div class="slide-header">
-            <span class="slide-number reveal">08 / Examples</span>
-            <h2 class="slide-title reveal">实战示例</h2>
-            <p class="slide-subtitle reveal">
-                真实场景中的命令组合运用
-            </p>
+            <span class="slide-number reveal">08 / Control</span>
+            <h2 class="slide-title reveal">重定向与流程控制</h2>
+            <p class="slide-subtitle reveal">使用率 10% · 日志记录与自动化脚本</p>
         </div>
         
-        <div class="grid-2">
-            <div class="reveal">
-                <h3 style="margin-bottom: 1rem; color: var(--accent);">🔍 场景1：快速诊断问题</h3>
-                <div class="code-block" style="font-size: 0.8rem;">
-                    <span class="comment"># 查找最近错误日志</span>
-                    <span class="command">tail</span> <span class="arg">-n</span> 1000 app.log | \
-                        <span class="command">grep</span> ERROR | \
-                        <span class="command">tail</span> <span class="arg">-20</span>
-                    
-                    <span class="comment"># 统计各类型错误数量</span>
-                    <span class="command">cat</span> app.log | \
-                        <span class="command">grep</span> ERROR | \
-                        <span class="command">awk</span> <span class="string">'{print $3}'</span> | \
-                        <span class="command">sort</span> | \
-                        <span class="command">uniq</span> <span class="arg">-c</span> | \
-                        <span class="command">sort</span> <span class="arg">-rn</span>
-                </div>
+        <div class="code-container reveal">
+            <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">redirection.sh</span>
             </div>
-            <div class="reveal">
-                <h3 style="margin-bottom: 1rem; color: var(--accent);">📁 场景2：批量处理文件</h3>
-                <div class="code-block" style="font-size: 0.8rem;">
-                    <span class="comment"># 批量替换项目中的API地址</span>
-                    <span class="command">find</span> . <span class="arg">-type</span> f \
-                        <span class="arg">-name</span> <span class="string">"*.js"</span> \
-                        <span class="arg">-exec</span> <span class="command">sed</span> <span class="arg">-i</span> \
-                        <span class="string">'s/api.old.com/api.new.com/g'</span> {} \;
-                    
-                    <span class="comment"># 查找大文件并排序</span>
-                    <span class="command">find</span> . <span class="arg">-type</span> f \
-                        <span class="arg">-size</span> +100M \
-                        <span class="arg">-exec</span> <span class="command">ls</span> <span class="arg">-lh</span> {} \; | \
-                        <span class="command">awk</span> <span class="string">'{ print $5 ": " $9 }'</span>
+            <div class="code-block">
+                <div class="code-line">
+                    <span class="code-line-num">1</span>
+                    <span class="code-content"><span class="code-comment"># 输出重定向（覆盖 / 追加）</span></span>
                 </div>
-            </div>
-        </div>
-        
-        <div class="reveal" style="margin-top: 2rem;">
-            <h3 style="margin-bottom: 1rem; color: var(--accent);">🚀 场景3：一键部署脚本</h3>
-            <div class="code-block" style="font-size: 0.8rem;">
-                <span class="comment">#!/bin/bash</span>
-                <span class="comment"># 构建并部署应用</span>
-                
-                <span class="command">echo</span> <span class="string">"🚀 Starting deployment..."</span> <span class="arg">&&</span> \
-                <span class="command">npm</span> run build <span class="arg">&&</span> \
-                <span class="command">rm</span> <span class="arg">-rf</span> dist/*.map <span class="arg">&&</span> \
-                <span class="command">scp</span> <span class="arg">-r</span> dist/ server:/var/www/app <span class="arg">&&</span> \
-                <span class="command">ssh</span> server <span class="string">"sudo systemctl restart nginx"</span> <span class="arg">&&</span> \
-                <span class="command">echo</span> <span class="string">"✅ Deployment successful!"</span> <span class="arg">||</span> \
-                <span class="command">echo</span> <span class="string">"❌ Deployment failed!"</span>
+                <div class="code-line">
+                    <span class="code-line-num">2</span>
+                    <span class="code-content"><span class="code-command">command</span> <span class="code-pipe">></span> <span class="code-string">file.txt</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">3</span>
+                    <span class="code-content"><span class="code-command">command</span> <span class="code-pipe">>></span> <span class="code-string">file.txt</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">4</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">5</span>
+                    <span class="code-content"><span class="code-comment"># 错误重定向</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">6</span>
+                    <span class="code-content"><span class="code-command">command</span> <span class="code-pipe">2>&1</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">7</span>
+                    <span class="code-content"><span class="code-command">command</span> <span class="code-pipe">></span> <span class="code-string">out.log</span> <span class="code-pipe">2></span> <span class="code-string">err.log</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">8</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">9</span>
+                    <span class="code-content"><span class="code-comment"># 逻辑控制</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">10</span>
+                    <span class="code-content"><span class="code-command">cmd1</span> <span class="code-pipe">&&</span> <span class="code-command">cmd2</span> <span class="code-comment"># 前成功后执行</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">11</span>
+                    <span class="code-content"><span class="code-command">cmd1</span> <span class="code-pipe">||</span> <span class="code-command">cmd2</span> <span class="code-comment"># 前失败后执行</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">12</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">13</span>
+                    <span class="code-content"><span class="code-comment"># 后台运行</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">14</span>
+                    <span class="code-content"><span class="code-command">command</span> <span class="code-arg">&</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">15</span>
+                    <span class="code-content"><span class="code-command">nohup</span> <span class="code-command">command</span> <span class="code-arg">&</span></span>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== SLIDE 10: SUMMARY ==================== -->
+    <!-- ==================== SLIDE 10: REAL EXAMPLES ==================== -->
     <section class="slide slide-content" data-slide="10">
         <div class="slide-header">
-            <span class="slide-number reveal">09 / Summary</span>
+            <span class="slide-number reveal">09 / Examples</span>
+            <h2 class="slide-title reveal">实战示例</h2>
+            <p class="slide-subtitle reveal">真实场景中的命令组合运用</p>
+        </div>
+        
+        <div class="code-container reveal">
+            <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">real-world-examples.sh</span>
+            </div>
+            <div class="code-block">
+                <div class="code-line">
+                    <span class="code-line-num">1</span>
+                    <span class="code-content"><span class="code-comment"># 示例1：查找最近错误日志</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">2</span>
+                    <span class="code-content"><span class="code-command">tail</span> <span class="code-flag">-n</span> <span class="code-arg">1000</span> <span class="code-string">app.log</span> <span class="code-pipe">|</span> <span class="code-command">grep</span> <span class="code-string">ERROR</span> <span class="code-pipe">|</span> <span class="code-command">tail</span> <span class="code-flag">-20</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">3</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">4</span>
+                    <span class="code-content"><span class="code-comment"># 示例2：统计各类型错误数量</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">5</span>
+                    <span class="code-content"><span class="code-command">cat</span> <span class="code-string">app.log</span> <span class="code-pipe">|</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">6</span>
+                    <span class="code-content">  <span class="code-command">grep</span> <span class="code-string">ERROR</span> <span class="code-pipe">|</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">7</span>
+                    <span class="code-content">  <span class="code-command">awk</span> <span class="code-string">'{print $3}'</span> <span class="code-pipe">|</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">8</span>
+                    <span class="code-content">  <span class="code-command">sort</span> <span class="code-pipe">|</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">9</span>
+                    <span class="code-content">  <span class="code-command">uniq</span> <span class="code-flag">-c</span> <span class="code-pipe">|</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">10</span>
+                    <span class="code-content">  <span class="code-command">sort</span> <span class="code-flag">-rn</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">11</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">12</span>
+                    <span class="code-content"><span class="code-comment"># 示例3：批量替换 API 地址</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">13</span>
+                    <span class="code-content"><span class="code-command">find</span> <span class="code-arg">.</span> <span class="code-flag">-type</span> <span class="code-arg">f</span> <span class="code-flag">-name</span> <span class="code-string">"*.js"</span> <span class="code-flag">-exec</span> \</span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">14</span>
+                    <span class="code-content">  <span class="code-command">sed</span> <span class="code-flag">-i</span> <span class="code-string">'s/api.old.com/api.new.com/g'</span> {} \;</span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">15</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">16</span>
+                    <span class="code-content"><span class="code-comment"># 示例4：服务健康检查</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">17</span>
+                    <span class="code-content"><span class="code-command">pgrep</span> <span class="code-string">node</span> <span class="code-pipe">||</span> \</span>
+                </div>
+                <div class="code-line">
+                    <span class="code-line-num">18</span>
+                    <span class="code-content">  (<span class="code-command">echo</span> <span class="code-string">"Node down, restarting..."</span> <span class="code-pipe">&&</span> <span class="code-command">npm</span> <span class="code-arg">start</span>)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: SUMMARY ==================== -->
+    <section class="slide slide-content" data-slide="11">
+        <div class="slide-header">
+            <span class="slide-number reveal">10 / Summary</span>
             <h2 class="slide-title reveal">80/20 总结</h2>
-            <p class="slide-subtitle reveal">
-                掌握这 30+ 个命令，驾驭绝大多数 AI 代理自动化任务
-            </p>
+            <p class="slide-subtitle reveal">掌握这 30+ 个命令，驾驭绝大多数 AI 代理自动化任务</p>
         </div>
         
         <div class="stats-grid reveal">
             <div class="stat-card">
                 <div class="stat-card-number">15%</div>
-                <div class="stat-card-label">文件导航<br>ls cd pwd mkdir rm cp mv</div>
+                <div class="stat-card-label">文件导航<br>ls cd pwd mkdir</div>
             </div>
             <div class="stat-card">
                 <div class="stat-card-number">20%</div>
-                <div class="stat-card-label">文件搜索<br>cat head tail grep find</div>
+                <div class="stat-card-label">文件搜索<br>cat grep find tail</div>
             </div>
             <div class="stat-card">
                 <div class="stat-card-number">25%</div>
-                <div class="stat-card-label">文本处理<br>awk sed cut sort uniq |</div>
+                <div class="stat-card-label">文本处理<br>awk sed sort |</div>
             </div>
             <div class="stat-card">
                 <div class="stat-card-number">40%</div>
-                <div class="stat-card-label">其他技能<br>ps curl > && || &</div>
+                <div class="stat-card-label">其他技能<br>ps curl > &&</div>
             </div>
         </div>
         
-        <div class="grid-2" style="margin-top: 3rem;">
+        <div class="grid-2" style="margin-top: 2rem;">
             <div class="card reveal" style="text-align: center;">
-                <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
-                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">核心原则</h3>
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎯</div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">核心原则</h3>
                 <p style="color: var(--text-secondary);">
                     管道组合创造无限可能<br>
                     小命令，大威力
                 </p>
             </div>
             <div class="card reveal" style="text-align: center;">
-                <div style="font-size: 3rem; margin-bottom: 1rem;">🚀</div>
-                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">持续学习</h3>
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🚀</div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">持续学习</h3>
                 <p style="color: var(--text-secondary);">
                     从这 30 个命令开始<br>
                     逐步探索更多可能
@@ -1170,16 +1534,15 @@
         </div>
     </section>
 
-    <!-- ==================== SLIDE 11: THANK YOU ==================== -->
-    <section class="slide slide-hero" data-slide="11">
+    <!-- ==================== SLIDE 12: THANK YOU ==================== -->
+    <section class="slide slide-hero" data-slide="12">
         <div class="hero-content">
             <div class="hero-badge reveal">The End</div>
             <h1 class="hero-title reveal" style="font-size: clamp(2.5rem, 6vw, 4rem);">
-                <span>Thanks for</span>
-                Watching
+                Master Bash,<br>Automate Everything
             </h1>
             <p class="hero-subtitle reveal" style="max-width: 500px;">
-                Master the essentials, automate everything.
+                掌握 Bash 的 20%，获得 80% 的生产力提升
             </p>
             <div class="hero-stats reveal">
                 <div class="stat-item">
@@ -1205,7 +1568,6 @@
                 this.progressBar = document.getElementById('progressBar');
                 this.currentSlide = 0;
                 this.totalSlides = this.slides.length;
-                
                 this.init();
             }
             
@@ -1226,7 +1588,6 @@
             }
             
             bindEvents() {
-                // Keyboard navigation
                 document.addEventListener('keydown', (e) => {
                     switch(e.key) {
                         case 'ArrowRight':
@@ -1251,7 +1612,6 @@
                     }
                 });
                 
-                // Touch/swipe support
                 let touchStartY = 0;
                 document.addEventListener('touchstart', (e) => {
                     touchStartY = e.touches[0].clientY;
@@ -1262,38 +1622,21 @@
                     const diff = touchStartY - touchEndY;
                     
                     if (Math.abs(diff) > 50) {
-                        if (diff > 0) {
-                            this.nextSlide();
-                        } else {
-                            this.prevSlide();
-                        }
+                        if (diff > 0) this.nextSlide();
+                        else this.prevSlide();
                     }
                 });
                 
-                // Mouse wheel
                 let wheelTimeout;
                 document.addEventListener('wheel', (e) => {
                     if (wheelTimeout) return;
-                    
-                    wheelTimeout = setTimeout(() => {
-                        wheelTimeout = null;
-                    }, 800);
-                    
-                    if (e.deltaY > 0) {
-                        this.nextSlide();
-                    } else {
-                        this.prevSlide();
-                    }
+                    wheelTimeout = setTimeout(() => { wheelTimeout = null; }, 800);
+                    if (e.deltaY > 0) this.nextSlide();
+                    else this.prevSlide();
                 });
             }
             
             setupIntersectionObserver() {
-                const options = {
-                    root: null,
-                    rootMargin: '0px',
-                    threshold: 0.5
-                };
-                
                 const observer = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
@@ -1304,7 +1647,7 @@
                             this.updateProgress();
                         }
                     });
-                }, options);
+                }, { threshold: 0.5 });
                 
                 this.slides.forEach(slide => observer.observe(slide));
             }
@@ -1339,7 +1682,6 @@
             }
         }
         
-        // Initialize presentation
         document.addEventListener('DOMContentLoaded', () => {
             new SlidePresentation();
         });
